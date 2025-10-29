@@ -37,7 +37,6 @@ export const thinkingSchemaMiddleware: LanguageModelV3Middleware = {
 
   wrapGenerate: async ({ doGenerate }) => {
     const result = await doGenerate();
-    console.log("result", result);
 
     // Extract tool call from content array and convert to text response
     if (result.content && result.content.length > 0) {
@@ -49,6 +48,7 @@ export const thinkingSchemaMiddleware: LanguageModelV3Middleware = {
 
         // Replace content with text content containing the JSON
         result.content = [{ type: "text", text: JSON.stringify(parsedInput, null, 2) }];
+        result.finishReason = "stop";
       } else {
         try {
           const lastContent = result.content[result.content.length - 1];

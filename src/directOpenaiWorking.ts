@@ -12,12 +12,24 @@ const callGPT = async () => {
     }),
   });
 
-  // output is an array with an inferred element type
+  // this works
   const { output } = await agent.generate({
     prompt: "What is the usual weather in San Francisco",
   });
 
-  console.log(`worked for model gpt-5`, output);
+  const agent = new ToolLoopAgent({
+    mode: wrapLanguageModel({ model, middleware: thinkingSchemaMiddleware }),
+    output: Output.object({
+      schema: z.object({
+        weather: z.string(),
+      }),
+    }),
+  });
+
+  // output is an array with an inferred element type
+  const { output } = await agent.generate({
+    prompt: "What is the usual weather in San Francisco",
+  });
 };
 
 await callGPT();

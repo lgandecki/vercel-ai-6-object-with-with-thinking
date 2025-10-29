@@ -2,7 +2,7 @@ import { Output, ToolLoopAgent, wrapLanguageModel } from "ai";
 import { z } from "zod";
 import { openrouter } from "@openrouter/ai-sdk-provider";
 import { thinkingSchemaMiddleware } from "./thinkingSchemaMiddleware";
-import { openai } from "@ai-sdk/openai";
+import "dotenv/config";
 
 const runThroughOpenRouter = async (modelName: string) => {
   let model = openrouter(modelName);
